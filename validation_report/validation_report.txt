@@ -1,0 +1,58 @@
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_aggregate_sales'  ⇄  Postgres 'sp_aggregate_sales'
+====================================================================================================
+
+■ CONTROL FLOW DIFFERENCES:
+    - Missing in Sybase  : begin, end
+
+■ SQL CONSTRUCTS DIFFERENCES:
+    - Missing in Sybase  : return
+
+■ PARAMETERS DIFFERENCES:
+    - Missing in Postgres: in @region varchar(50)
+    - Missing in Sybase  : in region text
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_main_report'  ⇄  Postgres 'sp_main_report'
+====================================================================================================
+
+■ CONTROL FLOW DIFFERENCES:
+    - Missing in Sybase  : begin, end
+
+■ SQL CONSTRUCTS DIFFERENCES:
+    ✓ No differences found.
+
+■ PARAMETERS DIFFERENCES:
+    - Missing in Postgres: in @report_id integer
+    - Missing in Sybase  : in report_id integer
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_fetch_metadata'  ⇄  Postgres 'sp_fetch_metadata'
+====================================================================================================
+[WARNING] Postgres SQL procedure not found for: sp_fetch_metadata
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_get_customer'  ⇄  Postgres 'sp_get_customer'
+====================================================================================================
+[WARNING] Postgres SQL procedure not found for: sp_get_customer
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_log_access'  ⇄  Postgres 'sp_log_access'
+====================================================================================================
+[WARNING] Postgres SQL procedure not found for: sp_log_access
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_get_address'  ⇄  Postgres 'sp_get_address'
+====================================================================================================
+[WARNING] Postgres SQL procedure not found for: sp_get_address
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_nested_query'  ⇄  Postgres 'sp_nested_query'
+====================================================================================================
+[WARNING] Postgres SQL procedure not found for: sp_nested_query
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+PROCEDURE COMPARISON: Sybase 'sp_update_inventory'  ⇄  Postgres 'sp_update_inventory'
+====================================================================================================
+[WARNING] Postgres SQL procedure not found for: sp_update_inventory
+----------------------------------------------------------------------------------------------------

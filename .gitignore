@@ -1,0 +1,10 @@
+.pytest_cache
+cache/
+
+_pycache_
+
+*.pyc
+*.pyo
+
+*.pyd
+*.env
