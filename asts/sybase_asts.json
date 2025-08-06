@@ -1,0 +1,135 @@
+[
+  {
+    "proc_name": "main2",
+    "params": [
+      {
+        "name": "batch_id",
+        "type": "INT",
+        "mode": "IN"
+      },
+      {
+        "name": "result_msg",
+        "type": "VARCHAR",
+        "mode": "OUT"
+      }
+    ],
+    "return_type": "INT",
+    "variables": [
+      {
+        "name": "job_id",
+        "type": "INT"
+      },
+      {
+        "name": "status_flag",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "dynamic_sql",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "temp_value",
+        "type": "VARCHAR"
+      }
+    ],
+    "statements": [
+      {
+        "type": "DECLARE_TEMP_TABLE",
+        "name": "my_temp_table",
+        "columns": [
+          "job_id",
+          "status"
+        ]
+      },
+      {
+        "type": "DECLARE_CURSOR",
+        "cursor_name": "job_cursor",
+        "query": "SELECT id FROM jobs WHERE batch_id = @batch_id"
+      },
+      {
+        "type": "OPEN_CURSOR",
+        "cursor_name": "job_cursor"
+      },
+      {
+        "type": "FETCH_CURSOR",
+        "cursor_name": "job_cursor",
+        "fetch_into": [
+          "job_id"
+        ]
+      },
+      {
+        "type": "WHILE",
+        "condition": "@@FETCH_STATUS = 0",
+        "body": [
+          {
+            "type": "TRY",
+            "body": [
+              {
+                "type": "IF",
+                "condition": "job_id = 1",
+                "then": [
+                  {
+                    "type": "SET",
+                    "name": "status_flag",
+                    "value": "'First Job'"
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "IF",
+                    "condition": "job_id > 10",
+                    "then": [
+                      {
+                        "type": "SET",
+                        "name": "status_flag",
+                        "value": "'Big Job'"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "SET",
+                        "name": "temp_value",
+                        "value": "'Regular Job'"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "catch": [
+              {
+                "exception": "ALL",
+                "body": [
+                  {
+                    "type": "RAISE",
+                    "message": "'Error processing job'"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "CLOSE_CURSOR",
+        "cursor_name": "job_cursor"
+      },
+      {
+        "type": "DEALLOCATE_CURSOR",
+        "cursor_name": "job_cursor"
+      },
+      {
+        "type": "SET",
+        "name": "result_msg",
+        "value": "'Batch Processing Complete'"
+      },
+      {
+        "type": "COMMIT"
+      },
+      {
+        "type": "RETURN",
+        "expression": "0"
+      }
+    ]
+  }
+]

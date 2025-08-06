@@ -1,0 +1,9 @@
+[
+  {
+    "proc_name": "acmeerp.usp_process_full_payroll_cycle",
+    "params": [],
+    "return_type": "VOID",
+    "variables": [],
+    "statements": []
+  }
+]

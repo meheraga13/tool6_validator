@@ -1,0 +1,42 @@
+[
+    {
+        "type": "PROCEDURE",
+        "name": "pg_job_handler",
+        "params": [
+            {"name": "JOB_ID", "type": "int"},
+            {"name": "COUNTER", "type": "int"}
+        ],
+        "statements": [
+            {
+                "type": "IF",
+                "condition": "JOB_ID = 1",
+                "then": [
+                    {
+                        "type": "WHILE",
+                        "condition": "COUNTER < 10",
+                        "body": [
+                            {
+                                "type": "IF",
+                                "condition": "COUNTER % 2 = 0",
+                                "then": [
+                                    {"type": "SET", "command": "COUNTER = COUNTER + 1"}
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "else": [
+                    {
+                        "type": "CASE",
+                        "expression": "DEPT_ID",
+                        "when": [
+                            {"condition": "10", "then": [{"type": "SET", "command": "ROLE = 'admin'"}]},
+                            {"condition": "20", "then": [{"type": "SET", "command": "ROLE = 'staff'"}]}
+                        ],
+                        "else": [{"type": "SET", "command": "ROLE = 'other'"}]
+                    }
+                ]
+            }
+        ]
+    }
+]
